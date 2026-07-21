@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}상품 수정{% endblock %}
+{% block content %}
+<h2>상품 수정</h2>
+<form method="post" enctype="multipart/form-data" novalidate>
+  {{ form.hidden_tag() }}
+  <label>{{ form.title.label.text }}</label>
+  {{ form.title() }}
+  {% for e in form.title.errors %}<p class="muted">{{ e }}</p>{% endfor %}
+
+  <label>{{ form.description.label.text }}</label>
+  {{ form.description() }}
+  {% for e in form.description.errors %}<p class="muted">{{ e }}</p>{% endfor %}
+
+  <label>{{ form.price.label.text }}</label>
+  {{ form.price() }}
+  {% for e in form.price.errors %}<p class="muted">{{ e }}</p>{% endfor %}
+
+  <label>새 사진으로 교체 (선택)</label>
+  {{ form.image() }}
+  {% for e in form.image.errors %}<p class="muted">{{ e }}</p>{% endfor %}
+
+  <button type="submit">저장</button>
+</form>
+<p><a href="{{ url_for('view_product', product_id=product.id) }}">← 취소</a></p>
+{% endblock %}

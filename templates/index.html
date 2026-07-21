@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}환영합니다{% endblock %}
+{% block content %}
+<h1>My Market에 오신 것을 환영합니다 🛍️</h1>
+<p class="muted">안전한 중고거래 플랫폼입니다. 상품을 둘러보려면 대시보드로 이동하세요.</p>
+<p>
+  <a class="btn" href="{{ url_for('dashboard') }}">상품 둘러보기</a>
+  <a class="btn btn-secondary" href="{{ url_for('login') }}">로그인</a>
+  <a class="btn btn-secondary" href="{{ url_for('register') }}">회원가입</a>
+</p>
+{% endblock %}

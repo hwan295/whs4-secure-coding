@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}대시보드{% endblock %}
+{% block content %}
+<h2>등록된 상품</h2>
+{% if products %}
+<div class="product-grid">
+  {% for product in products %}
+    <a class="product-card" href="{{ url_for('view_product', product_id=product.id) }}">
+      {% if product.image_path %}
+        <img class="product-img" src="{{ url_for('uploaded_file', filename=product.image_path) }}" alt="상품 이미지">
+      {% else %}
+        <div class="product-img"></div>
+      {% endif %}
+      <p>{{ product.title }}</p>
+      <p class="price">{{ product.price }}원</p>
+    </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="muted">아직 등록된 상품이 없습니다.</p>
+{% endif %}
+
+<h3 style="margin-top:32px;">💬 실시간 전체 채팅</h3>
+{% if current_user %}
+<div id="chat" data-authed="1">
+  <ul id="messages"></ul>
+  <div class="chat-input-row">
+    <input id="chat_input" type="text" placeholder="메시지를 입력하세요" maxlength="500" autocomplete="off">
+    <button id="chat_send" type="button">전송</button>
+  </div>
+</div>
+{% else %}
+<p class="muted">채팅에 참여하려면 <a href="{{ url_for('login') }}">로그인</a> 하세요.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if current_user %}
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+{% endif %}
+{% endblock %}

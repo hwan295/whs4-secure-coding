@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}신고하기{% endblock %}
+{% block content %}
+<h2>신고하기</h2>
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  <label>대상 유형 (user 또는 product)</label>
+  {{ form.target_type() }}
+  {% for e in form.target_type.errors %}<p class="muted">{{ e }}</p>{% endfor %}
+
+  <label>대상 ID</label>
+  {{ form.target_id() }}
+  {% for e in form.target_id.errors %}<p class="muted">{{ e }}</p>{% endfor %}
+
+  <label>신고 사유 (5~500자)</label>
+  {{ form.reason() }}
+  {% for e in form.reason.errors %}<p class="muted">{{ e }}</p>{% endfor %}
+
+  <button type="submit">신고 접수</button>
+</form>
+<p class="muted">일정 횟수 이상 신고된 상품은 자동 차단되고, 유저는 휴면 처리됩니다.</p>
+{% endblock %}

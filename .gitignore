@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 런타임 생성물
+*.db
+audit.log
+uploads/*
+!uploads/.gitkeep
+
+# 보고서 원문/산출물 (제출은 LMS PDF로, 저장소에는 코드만)
+docs/
+build/
+보고서.pdf
+report.pdf
+secure_coding_checklist.csv
+scripts/build_report.py
+
+# 로컬 툴링 / OS
+.claude/
+.DS_Store
+*.pptx

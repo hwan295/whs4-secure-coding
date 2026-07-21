@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}My Market{% endblock %}</title>
+  <!-- Socket.IO 클라이언트: 로컬 정적파일(CSP 'self') -->
+  <script src="{{ url_for('static', filename='socket.io.min.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('index') }}" class="brand">🛍️ My Market</a>
+    <a href="{{ url_for('dashboard') }}">대시보드</a>
+    {% if current_user %}
+      <a href="{{ url_for('new_product') }}">상품등록</a>
+      <a href="{{ url_for('transfer') }}">송금</a>
+      <a href="{{ url_for('profile') }}">마이페이지</a>
+      <a href="{{ url_for('report') }}">신고</a>
+      {% if current_user.is_admin %}<a href="{{ url_for('admin') }}">관리자</a>{% endif %}
+      <span class="spacer"></span>
+      <span class="me">{{ current_user.username }} · {{ current_user.balance }}원</span>
+      <a href="{{ url_for('logout') }}">로그아웃</a>
+    {% else %}
+      <span class="spacer"></span>
+      <a href="{{ url_for('login') }}">로그인</a>
+      <a href="{{ url_for('register') }}">회원가입</a>
+    {% endif %}
+  </nav>
+
+  <div class="container">
+    <form class="searchbar" action="{{ url_for('search') }}" method="get">
+      <input type="text" name="q" placeholder="상품 검색..." value="{{ request.args.get('q', '') }}">
+      <button type="submit">검색</button>
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for message in messages %}
+            <li class="flash">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}상품 등록{% endblock %}
+{% block content %}
+<h2>새 상품 등록</h2>
+<form method="post" enctype="multipart/form-data" novalidate>
+  {{ form.hidden_tag() }}
+  <label>{{ form.title.label.text }}</label>
+  {{ form.title() }}
+  {% for e in form.title.errors %}<p class="muted">{{ e }}</p>{% endfor %}
+
+  <label>{{ form.description.label.text }}</label>
+  {{ form.description() }}
+  {% for e in form.description.errors %}<p class="muted">{{ e }}</p>{% endfor %}
+
+  <label>{{ form.price.label.text }}</label>
+  {{ form.price() }}
+  {% for e in form.price.errors %}<p class="muted">{{ e }}</p>{% endfor %}
+
+  <label>{{ form.image.label.text }} (선택, 최대 5MB)</label>
+  {{ form.image() }}
+  {% for e in form.image.errors %}<p class="muted">{{ e }}</p>{% endfor %}
+
+  <button type="submit">등록하기</button>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}송금{% endblock %}
+{% block content %}
+<h2>송금하기</h2>
+<p class="muted">현재 잔액: <strong>{{ balance }}원</strong></p>
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  <label>{{ form.receiver_username.label.text }}</label>
+  {{ form.receiver_username() }}
+  {% for e in form.receiver_username.errors %}<p class="muted">{{ e }}</p>{% endfor %}
+
+  <label>{{ form.amount.label.text }}</label>
+  {{ form.amount() }}
+  {% for e in form.amount.errors %}<p class="muted">{{ e }}</p>{% endfor %}
+
+  <button type="submit">송금</button>
+</form>
+{% endblock %}

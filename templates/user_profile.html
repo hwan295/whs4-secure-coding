@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_user.username }} 프로필{% endblock %}
+{% block content %}
+<h2>{{ profile_user.username }}
+  {% if profile_user.is_admin %}<span class="badge badge-admin">관리자</span>{% endif %}
+  {% if profile_user.status == 'dormant' %}<span class="badge badge-dormant">휴면</span>{% endif %}
+</h2>
+<p>{{ profile_user.bio or "소개글이 없습니다." }}</p>
+
+{% if current_user and current_user.id != profile_user.id %}
+<div class="row">
+  <a class="btn btn-sm btn-secondary" href="{{ url_for('chat', user_id=profile_user.id) }}">1:1 채팅</a>
+  <a class="btn btn-sm btn-secondary" href="{{ url_for('transfer') }}">송금</a>
+  <a class="btn btn-sm btn-secondary" href="{{ url_for('report', type='user', id=profile_user.id) }}">신고</a>
+</div>
+{% endif %}
+
+<h3 style="margin-top:24px;">판매 중인 상품</h3>
+{% if products %}
+<div class="product-grid">
+  {% for p in products %}
+    <a class="product-card" href="{{ url_for('view_product', product_id=p.id) }}">
+      <p>{{ p.title }}</p><p class="price">{{ p.price }}원</p>
+    </a>
+  {% endfor %}
+</div>
+{% else %}<p class="muted">판매 중인 상품이 없습니다.</p>{% endif %}
+{% endblock %}

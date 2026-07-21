@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}검색: {{ query }}{% endblock %}
+{% block content %}
+<h2>검색 결과</h2>
+<p class="muted">"{{ query }}"에 대한 결과 {{ products|length }}건</p>
+{% if products %}
+<div class="product-grid">
+  {% for product in products %}
+    <a class="product-card" href="{{ url_for('view_product', product_id=product.id) }}">
+      {% if product.image_path %}
+        <img class="product-img" src="{{ url_for('uploaded_file', filename=product.image_path) }}" alt="상품 이미지">
+      {% endif %}
+      <p>{{ product.title }}</p>
+      <p class="price">{{ product.price }}원</p>
+    </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="muted">검색 결과가 없습니다.</p>
+{% endif %}
+{% endblock %}

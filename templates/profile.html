@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}마이페이지{% endblock %}
+{% block content %}
+<h2>마이페이지</h2>
+<p class="muted">{{ user.username }}
+  {% if user.is_admin %}<span class="badge badge-admin">관리자</span>{% endif %}
+  · 잔액 <strong>{{ user.balance }}원</strong>
+</p>
+
+<div class="card-section">
+  <h3>소개글</h3>
+  <form method="post" action="{{ url_for('profile') }}">
+    {{ bio_form.hidden_tag() }}
+    {{ bio_form.bio() }}
+    <button type="submit" name="bio_submit" value="1">소개글 저장</button>
+  </form>
+</div>
+
+<div class="card-section">
+  <h3>비밀번호 변경</h3>
+  <form method="post" action="{{ url_for('change_password') }}" novalidate>
+    {{ pw_form.hidden_tag() }}
+    <label>{{ pw_form.current_password.label.text }}</label>
+    {{ pw_form.current_password() }}
+    <label>{{ pw_form.new_password.label.text }}</label>
+    {{ pw_form.new_password() }}
+    <label>{{ pw_form.confirm.label.text }}</label>
+    {{ pw_form.confirm() }}
+    <button type="submit">비밀번호 변경</button>
+  </form>
+</div>
+
+<div class="card-section">
+  <h3>내가 등록한 상품</h3>
+  {% if my_products %}
+  <ul class="list">
+    {% for p in my_products %}
+      <li class="row">
+        <a href="{{ url_for('view_product', product_id=p.id) }}">{{ p.title }}</a>
+        <span class="muted">{{ p.price }}원</span>
+        {% if p.status == 'blocked' %}<span class="badge badge-blocked">차단됨</span>{% endif %}
+        <a class="btn btn-sm btn-secondary" href="{{ url_for('edit_product', product_id=p.id) }}">수정</a>
+      </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="muted">등록한 상품이 없습니다.</p>{% endif %}
+</div>
+
+<div class="card-section">
+  <h3>최근 거래 내역</h3>
+  {% if transfers %}
+  <table>
+    <tr><th>일시</th><th>구분</th><th>금액</th></tr>
+    {% for t in transfers %}
+    <tr>
+      <td>{{ t.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td>{% if t.sender_id == user.id %}보냄{% else %}받음{% endif %}</td>
+      <td>{{ t.amount }}원</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">거래 내역이 없습니다.</p>{% endif %}
+</div>
+{% endblock %}
